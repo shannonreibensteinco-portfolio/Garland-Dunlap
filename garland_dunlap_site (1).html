@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garland Dunlap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #070709;
+    --indigo: #3433A0;
+    --indigo-mid: #65558A;
+    --gold: #CDC692;
+    --gold-warm: #B8691E;
+    --teal: #12B0C5;
+    --cream: #F5EDE6;
+    --ash: #AB998C;
+    --orange: #F58222;
+    --charcoal: #383331;
+    --mid-gray: #9A9A9A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--void);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(7,7,9,0.92);
+    border-bottom: 1px solid rgba(205,198,146,0.12);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ash);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--cream);
+  }
+
+  .nav-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--void);
+    background: var(--gold);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .nav-cta:hover { background: var(--cream); }
+
+  /* PAGES */
+  .page { display: none; min-height: 100vh; padding-top: 5rem; }
+  .page.active { display: block; }
+
+  /* ============ HOME PAGE ============ */
+  .hero {
+    position: relative;
+    min-height: 96vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-signal-line {
+    width: 2px;
+    height: 60px;
+    background: var(--teal);
+    margin-bottom: 2rem;
+  }
+
+  .hero-overline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ash);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--void);
+    background: var(--gold);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .btn-primary:hover { background: var(--cream); }
+
+  .btn-ghost {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ash);
+    background: none;
+    border: 1px solid rgba(171,153,140,0.3);
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--cream); border-color: var(--cream); }
+
+  .hero-right {
+    position: relative;
+    height: 96vh;
+    overflow: hidden;
+  }
+
+  .hero-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1520 0%, #0d0d14 40%, #070709 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-photo-note {
+    position: absolute;
+    bottom: 3rem;
+    left: 2rem;
+    right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--cream);
+    border-left: 1px solid var(--teal);
+    padding-left: 1rem;
+    line-height: 1.6;
+  }
+
+  .hero-indigo-block {
+    position: absolute;
+    top: 0; right: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--indigo);
+  }
+
+  .hero-gold-accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.3;
+  }
+
+  /* SIGNAL BAND */
+  .signal-band {
+    border-top: 1px solid rgba(205,198,146,0.15);
+    border-bottom: 1px solid rgba(205,198,146,0.15);
+    padding: 1.5rem 6rem;
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .signal-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .signal-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+
+  .signal-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+
+  /* HOME SECTIONS */
+  .section {
+    padding: 7rem 6rem;
+  }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    max-width: 640px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* WHAT IS DRIVETYPE */
+  .drivetype-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .drivetype-left p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--ash);
+    margin-bottom: 1.5rem;
+  }
+
+  .drivetype-left p strong {
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .drivetype-right {
+    position: relative;
+  }
+
+  .pull-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--gold);
+    border-left: 2px solid var(--indigo);
+    padding: 2rem 0 2rem 2.5rem;
+  }
+
+  .pull-quote-attr {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-top: 1.5rem;
+    padding-left: 2.5rem;
+  }
+
+  /* THREE PILLARS */
+  .pillars {
+    background: rgba(52,51,160,0.06);
+    border-top: 1px solid rgba(52,51,160,0.25);
+    border-bottom: 1px solid rgba(52,51,160,0.25);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+  }
+
+  .pillar {
+    padding: 3rem;
+    border-right: 1px solid rgba(205,198,146,0.1);
+    position: relative;
+  }
+
+  .pillar:last-child { border-right: none; }
+
+  .pillar-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(52,51,160,0.3);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .pillar-body {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--ash);
+  }
+
+  .pillar-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--indigo);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .pillar:hover .pillar-accent { opacity: 1; }
+  .pillar:hover .pillar-title { color: var(--gold); }
+
+  /* VOICE TRANSMISSION */
+  .transmission {
+    background: #0A0908;
+    padding: 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .transmission::before {
+    content: 'TRANSMISSION';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18rem;
+    color: rgba(52,51,160,0.06);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.1em;
+  }
+
+  .transmission-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .transmission-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 2rem;
+  }
+
+  .transmission-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+
+  .transmission-source {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ============ ABOUT PAGE ============ */
+  .about-hero {
+    padding: 6rem 6rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-image-block {
+    position: relative;
+  }
+
+  .about-image-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #1e1830 0%, #0d0b18 60%, #070709 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-image-caption {
+    margin-top: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--mid-gray);
+    line-height: 1.6;
+  }
+
+  .about-indigo-stripe {
+    position: absolute;
+    left: -1.5rem;
+    top: 3rem;
+    width: 3px;
+    height: 60%;
+    background: var(--indigo);
+  }
+
+  .about-content { padding-top: 1rem; }
+
+  .about-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .about-content h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .about-role {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 3rem;
+  }
+
+  .about-body p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--ash);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-body p strong {
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .about-body p.accent {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  .about-transmission-section {
+    padding: 5rem 6rem;
+    border-top: 1px solid rgba(205,198,146,0.1);
+  }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .value-item {
+    padding: 2.5rem;
+    border: 1px solid rgba(205,198,146,0.1);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .value-item:hover { border-color: rgba(52,51,160,0.5); }
+
+  .value-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--indigo);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .value-item:hover::before { opacity: 1; }
+
+  .value-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .value-body {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--ash);
+  }
+
+  /* ============ SOCIAL PROOF PAGE ============ */
+  .proof-hero {
+    padding: 6rem 6rem 4rem;
+    max-width: 800px;
+  }
+
+  .testimonials-grid {
+    padding: 2rem 6rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .testimonial {
+    background: rgba(255,255,255,0.02);
+    padding: 3rem;
+    border: 1px solid rgba(205,198,146,0.07);
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .testimonial:hover {
+    background: rgba(52,51,160,0.08);
+    border-color: rgba(52,51,160,0.3);
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+
+  .testimonial-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .testimonial-teal {
+    position: absolute;
+    top: 0; right: 0;
+    width: 3px;
+    height: 40px;
+    background: var(--teal);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .testimonial:hover .testimonial-teal { opacity: 1; }
+
+  .case-study-band {
+    padding: 5rem 6rem;
+    background: rgba(52,51,160,0.06);
+    border-top: 1px solid rgba(52,51,160,0.2);
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .case-card {
+    padding: 2.5rem;
+    border-top: 2px solid var(--indigo);
+  }
+
+  .case-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .case-before {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--mid-gray);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .case-after {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--ash);
+  }
+
+  .case-after strong {
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  /* ============ OFFERS PAGE ============ */
+  .offers-hero {
+    padding: 6rem 6rem 4rem;
+    max-width: 740px;
+  }
+
+  .offers-grid {
+    padding: 2rem 6rem 6rem;
+    display: grid;
+    gap: 2px;
+  }
+
+  .offer-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 4rem;
+    padding: 4rem 3rem;
+    border: 1px solid rgba(205,198,146,0.08);
+    align-items: start;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .offer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--indigo);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+
+  .offer-card:hover::before { transform: scaleX(1); }
+  .offer-card:hover { background: rgba(52,51,160,0.05); }
+
+  .offer-meta {}
+
+  .offer-type {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+
+  .offer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .offer-body p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--ash);
+    margin-bottom: 1.25rem;
+  }
+
+  .offer-body p strong {
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .offer-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.5rem;
+  }
+
+  .offer-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold);
+    text-align: right;
+  }
+
+  .offer-price-note {
+    font-size: 0.72rem;
+    color: var(--mid-gray);
+    text-align: right;
+    margin-top: -1rem;
+  }
+
+  .offer-not-for {
+    padding: 5rem 6rem;
+    border-top: 1px solid rgba(205,198,146,0.08);
+  }
+
+  .not-for-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .not-for-col h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+
+  .not-for-col p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--ash);
+    margin-bottom: 1rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid rgba(205,198,146,0.15);
+  }
+
+  /* ============ TRANSMISSIONS (BLOG) PAGE ============ */
+  .blog-hero {
+    padding: 6rem 6rem 4rem;
+  }
+
+  .blog-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: end;
+  }
+
+  .blog-channels {
+    padding: 3rem 6rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border-top: 1px solid rgba(205,198,146,0.1);
+    border-bottom: 1px solid rgba(205,198,146,0.1);
+  }
+
+  .channel-card {
+    padding: 2.5rem;
+    border-right: 1px solid rgba(205,198,146,0.08);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .channel-card:last-child { border-right: none; }
+  .channel-card:hover { background: rgba(52,51,160,0.07); }
+
+  .channel-icon {
+    width: 32px;
+    height: 2px;
+    background: var(--indigo);
+    margin-bottom: 1.5rem;
+  }
+
+  .channel-card:nth-child(2) .channel-icon { background: var(--teal); }
+  .channel-card:nth-child(3) .channel-icon { background: var(--gold); }
+
+  .channel-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 0.75rem;
+  }
+
+  .channel-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+
+  .channel-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--ash);
+  }
+
+  .posts-grid {
+    padding: 4rem 6rem 6rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .post-card {
+    border-top: 1px solid rgba(205,198,146,0.12);
+    padding: 2rem 0;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .post-card:hover .post-title { color: var(--gold); }
+
+  .post-meta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .post-meta-dot {
+    width: 3px;
+    height: 3px;
+    background: var(--mid-gray);
+    border-radius: 50%;
+  }
+
+  .post-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    transition: color 0.3s;
+  }
+
+  .post-excerpt {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--mid-gray);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(205,198,146,0.1);
+    padding: 4rem 6rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--mid-gray);
+    max-width: 320px;
+  }
+
+  .footer-col-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-links a {
+    font-size: 0.85rem;
+    color: var(--ash);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    padding: 1.5rem 6rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--mid-gray);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-signal {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  /* PHOTO DIRECTION OVERLAY */
+  .photo-direction {
+    border: 1px dashed rgba(18,176,197,0.3);
+    padding: 2rem;
+    margin: 2rem 0;
+    position: relative;
+  }
+
+  .photo-direction-label {
+    position: absolute;
+    top: -0.6rem;
+    left: 1rem;
+    background: var(--void);
+    padding: 0 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .photo-direction p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--ash);
+  }
+
+  /* PORTRAIT PLACEHOLDER ART */
+  .portrait-art {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portrait-circles {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(52,51,160,0.2);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .portrait-circles::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(18,176,197,0.15);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .portrait-initial {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-weight: 300;
+    color: rgba(205,198,146,0.15);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* PAGE TRANSITION */
+  .page {
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TEAL JEWEL MOMENTS */
+  .teal-accent { color: var(--teal); }
+  .gold-accent { color: var(--gold); }
+  .indigo-bar {
+    display: inline-block;
+    width: 40px;
+    height: 2px;
+    background: var(--indigo);
+    vertical-align: middle;
+    margin-right: 1rem;
+  }
+
+  /* NOVEL CALLOUT */
+  .novel-callout {
+    margin: 4rem 0 0;
+    padding: 3rem;
+    background: rgba(205,198,146,0.04);
+    border-left: 2px solid var(--gold);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .novel-callout-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--ash);
+  }
+
+  .novel-callout-text strong {
+    color: var(--gold);
+    font-style: normal;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wordmark" onclick="showPage('home')">Garland Dunlap</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('proof')" id="nav-proof">Field Notes</a></li>
+    <li><a onclick="showPage('offers')" id="nav-offers">Work Together</a></li>
+    <li><a onclick="showPage('blog')" id="nav-blog">Transmissions</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('offers')">Find Your Signal</button>
+</nav>
+
+<!-- ============ HOME ============ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-signal-line"></div>
+      <div class="hero-overline">DriveType Assessment &amp; Coaching</div>
+      <h1 class="hero-headline">
+        The signal was<br>
+        <em>always there.</em><br>
+        You needed the<br>right instrument.
+      </h1>
+      <p class="hero-sub">
+        For divergent adults who have accumulated capability without clarity — and are tired of frameworks that describe them without ever telling them how to move.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('offers')">Discover DriveType</button>
+        <button class="btn-ghost" onclick="showPage('about')">Garland's Story</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-placeholder">
+        <div class="portrait-art">
+          <div class="portrait-circles"></div>
+          <div class="portrait-initial">GD</div>
+        </div>
+        <div class="hero-photo-note">
+          Photo direction: Garland, direct gaze, still. Near-black background. Duotone treatment in deep indigo and muted gold. No performance. No gesture. The kind of portrait that communicates precision before a single word is read.
+        </div>
+        <div class="hero-indigo-block"></div>
+      </div>
+      <div class="hero-gold-accent"></div>
+    </div>
+  </section>
+
+  <div class="signal-band">
+    <div class="signal-item"><div class="signal-dot"></div><span class="signal-text">DriveType Assessment</span></div>
+    <div class="signal-item"><div class="signal-dot"></div><span class="signal-text">Neurodivergent Adults</span></div>
+    <div class="signal-item"><div class="signal-dot"></div><span class="signal-text">Mid-Career Transitions</span></div>
+    <div class="signal-item"><div class="signal-dot"></div><span class="signal-text">Pattern Recognition</span></div>
+    <div class="signal-item"><div class="signal-dot"></div><span class="signal-text">Interpretive Clarity</span></div>
+    <div class="signal-item"><div class="signal-dot"></div><span class="signal-text">Not Another Framework</span></div>
+  </div>
+
+  <section class="section">
+    <div class="section-label">What is DriveType</div>
+    <h2 class="section-title">Confusion is not an information problem.<br><em>It is an interpretation problem.</em></h2>
+    <div class="drivetype-grid">
+      <div class="drivetype-left">
+        <p>You have taken the assessments. You have read the frameworks. You have done the inner work. And you are still circling. <strong>Not because you lack information about yourself. Because no one has given you the right instrument to interpret what is already there.</strong></p>
+        <p>DriveType is not another personality map. It surfaces the structural pattern shaping how you have always moved — through work, through decisions, through the problems you return to without being asked. The pattern that was consistent before the system got to you. The signal underneath all the static.</p>
+        <p>Once you can see it, you stop trying to become someone else. <strong>You start moving like yourself — on purpose, with the full weight of everything you already are.</strong></p>
+        <button class="btn-primary" onclick="showPage('offers')" style="margin-top:1rem;">See How It Works</button>
+      </div>
+      <div class="drivetype-right">
+        <div class="pull-quote">
+          "Your DriveType doesn't fade. It has been there the whole time."
+        </div>
+        <p class="pull-quote-attr">— Garland Dunlap</p>
+
+        <div class="photo-direction">
+          <div class="photo-direction-label">Art Direction Note</div>
+          <p>This section benefits from a found-object or Arte Povera visual treatment — a single analog object photographed with extreme precision. A compass needle. Sheet music annotated by hand. An old radio dial. Something that communicates instrument, frequency, and discovery simultaneously. No stock. No abstract blur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pillars">
+    <div class="section-label">The Work</div>
+    <h2 class="section-title">Three things that make<br><em>this different</em></h2>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-accent"></div>
+        <div class="pillar-number">01</div>
+        <h3 class="pillar-title">Drive is structural, not preferential</h3>
+        <p class="pillar-body">Interests shift. Values bend under pressure. Plans dissolve when life changes. Drive is the consistent pattern in how you take responsibility, return to certain problems, and find momentum. It does not drift.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-accent"></div>
+        <div class="pillar-number">02</div>
+        <h3 class="pillar-title">Interpretation, not description</h3>
+        <p class="pillar-body">Most assessments describe your tendencies. DriveType interprets how you actually move. There is a difference between being told who you are and being shown the pattern that has been shaping every decision you have ever made.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-accent"></div>
+        <div class="pillar-number">03</div>
+        <h3 class="pillar-title">Built for how you are actually wired</h3>
+        <p class="pillar-body">The standard models were not built for you. They never were. DriveType works especially well for divergent adults — people whose neurology processes differently, whose brilliance the rubric consistently failed to account for.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="transmission">
+    <div class="transmission-content">
+      <div class="transmission-label">From the Field</div>
+      <p class="transmission-quote">"As my sense of value grows deeper, so does my sense of capability — which enables me to take bigger risks and consider new opportunities."</p>
+      <p class="transmission-source">— Catie, DriveType Client</p>
+      <button class="btn-ghost" onclick="showPage('proof')" style="margin-top:3rem;">Read More Stories</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div id="page-about" class="page">
+
+  <section class="about-hero">
+    <div class="about-image-block">
+      <div class="about-indigo-stripe"></div>
+      <div class="about-image-placeholder" style="min-height:520px;">
+        <div class="portrait-art">
+          <div class="portrait-circles"></div>
+          <div class="portrait-initial">GD</div>
+        </div>
+      </div>
+      <div class="photo-direction" style="margin-top:1.5rem;">
+        <div class="photo-direction-label">Photo Direction</div>
+        <p>Garland at rest — coffee cup, a garden, a bookshelf. The warmth of orange in his clothing or background, lit naturally. This is the human moment before the precision. The face that learned to decode rooms because it had to. The image should feel like something rare you found, not something produced.</p>
+      </div>
+      <p class="about-image-caption">Garland Dunlap — Academic advisor, pattern interpreter, writer.</p>
+    </div>
+    <div class="about-content">
+      <h1>The man who<br><em>built the instrument</em><br>he needed himself.</h1>
+      <p class="about-role">DriveType Creator &nbsp;·&nbsp; Advisor &nbsp;·&nbsp; Writer</p>
+      <div class="about-body">
+        <p class="accent">I learned early how to decode rooms. Not because anyone taught me. Because I had to.</p>
+        <p>Growing up, Garland watched patterns no one else seemed to clock — the way dynamics shifted beneath the surface, the way the same thing kept happening underneath different circumstances. He learned to translate. That skill followed him into every institution he entered.</p>
+        <p>He moved through white academic spaces as a Black man, figured out the frequencies they operated on, adjusted his signal accordingly. <strong>He was good at it. Good enough that no one could tell how much energy it cost to keep the translation running.</strong></p>
+        <p>The system had a move for people like him. When you don't fit, it hands you more information. More assessments. More frameworks. More options to evaluate. As if the problem was never having enough data about yourself.</p>
+        <p>It wasn't until his 40s — when he received his AuDHD diagnosis — that Garland understood what he had actually been doing his whole life. He wasn't broken. He wasn't difficult. <strong>He was running pattern recognition on everything, all the time, in a world that kept handing him the wrong manual and wondering why he looked frustrated.</strong></p>
+        <p>So he stopped trying to improve the system. He went looking for what it was missing. And he built the counter-technology — not another framework that tells you who to become, but a diagnostic that surfaces who you already are.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-transmission-section">
+    <div class="section-label">What He Believes</div>
+    <h2 class="section-title" style="margin-bottom:0">Four things that run<br><em>through everything he does</em></h2>
+    <div class="about-values">
+      <div class="value-item">
+        <div class="value-title">Clarity is the outcome of interpretation, not information</div>
+        <p class="value-body">You do not need more data about yourself. You need someone who can interpret the pattern that is already there — one that has been consistent across every decade of your life.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-title">The fault was the instrument, not you</div>
+        <p class="value-body">Most systems are designed to produce a specific kind of person. Compliant. Easy to categorize. If you have spent your life not quite fitting that shape, the system never had the right instruments to read you. This is a different kind of instrument.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-title">Wisdom emerges through reflection, not speed</div>
+        <p class="value-body">You do not get clarity by moving faster. Your lived experience already holds the patterns that can guide you. The work is learning to interpret them — with discipline, not urgency.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-title">Meaning-making is the oldest human technology</div>
+        <p class="value-body">The work of finding your Drive is not self-help. It is remembrance. Returning to what was always true before the world interrupted it. Before the static. Before the wrong manual.</p>
+      </div>
+    </div>
+
+    <div class="novel-callout">
+      <div class="novel-callout-text">
+        Garland is also writing. A novel — because <strong>writing is an act of love and a way of creating a connection with an audience that goes deeper than methodology.</strong> And a body of reflective work on meaning, pattern, and what it means to build a life that actually fits. Find it in <span class="teal-accent">Transmissions.</span>
+      </div>
+      <button class="btn-ghost" onclick="showPage('blog')">Read the Work →</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ SOCIAL PROOF ============ -->
+<div id="page-proof" class="page">
+
+  <section class="proof-hero">
+    <div class="section-label">Field Notes</div>
+    <h1 class="section-title">What shifts when the right<br><em>instrument finally arrives.</em></h1>
+    <p style="font-size:1rem; line-height:1.85; color:var(--ash); max-width:560px; margin-top:1.5rem;">
+      These are not transformation stories. They are recognition stories. The shift described here is not becoming someone new — it is finally being able to see who you have always been.
+    </p>
+  </section>
+
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="testimonial-teal"></div>
+      <p class="testimonial-text">"Honestly, the best part of it was seeing me. I've always struggled with confidence and with my strengths. Meeting with you opened my eyes up to the way I thrive."</p>
+      <p class="testimonial-name">— Sascha</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-teal"></div>
+      <p class="testimonial-text">"As my sense of value grows deeper, so does my sense of capability — which enables me to take bigger risks. I used to play small and accept low-salaried jobs. Now I'm launching business ideas."</p>
+      <p class="testimonial-name">— Catie</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-teal"></div>
+      <p class="testimonial-text">"The way you phrase things lead me to question my direction and reason for CHOOSING certain paths. What unlocked for me was new perspective and a renewed curiosity."</p>
+      <p class="testimonial-name">— Nicc</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-teal"></div>
+      <p class="testimonial-text">"I didn't fully believe in my own potential. Now I feel empowered to go after things I once thought were out of reach. You said the exact thing I needed."</p>
+      <p class="testimonial-name">— Ritu</p>
+    </div>
+  </div>
+
+  <section class="case-study-band">
+    <div class="section-label">Before &amp; After</div>
+    <h2 class="section-title">The pattern was already there.<br><em>It just needed to be named.</em></h2>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-name">Catie — Explorer Archetype</div>
+        <p class="case-before">Playing small. Accepting roles that paid less than her capability. Unable to commit to a direction despite meaningful experience. Difficulty trusting her own read on what she wanted.</p>
+        <p class="case-after"><strong>After DriveType:</strong> Launching business ideas. Considering new career tracks. Opening multiple income streams. A new desire to create wealth and contribute her unique creativity to the world.</p>
+      </div>
+      <div class="case-card">
+        <div class="case-name">Sascha — Recognition Shift</div>
+        <p class="case-before">Struggled with year-end reviews. Saw her pace and depth of learning as a weakness compared to colleagues. Low confidence in articulating her own strengths.</p>
+        <p class="case-after"><strong>After DriveType:</strong> Understood that her deliberate pace was not a deficit but a commitment to fundamental mastery. Rejoices in strengths she previously apologized for.</p>
+      </div>
+      <div class="case-card">
+        <div class="case-name">Dondre — Breaking Through</div>
+        <p class="case-before">Terrified of certain moves. Forgiving himself felt impossible. Viewing himself through a lens of accumulated self-doubt that had hardened over time into fact.</p>
+        <p class="case-after"><strong>After DriveType:</strong> Forgiving himself. Changing the lens. Taking the leap he had been circling for years. The seed that bloomed into what he is building now.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ OFFERS ============ -->
+<div id="page-offers" class="page">
+
+  <section class="offers-hero">
+    <div class="section-label">Work Together</div>
+    <h1 class="section-title">Precision work<br>for people who have<br><em>outgrown standard advising.</em></h1>
+    <p style="font-size:1rem; line-height:1.85; color:var(--ash); margin-top:1.5rem;">
+      This is not productivity coaching. It is not a 30-day program. It is not another framework to apply and then abandon when life changes. These offers are built on the one part of you that doesn't drift.
+    </p>
+  </section>
+
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-meta">
+        <div class="offer-type">Core Offer</div>
+        <div class="offer-name">DriveType Assessment + Walkthrough</div>
+      </div>
+      <div class="offer-body">
+        <p>The foundational work. A diagnostic that surfaces the pattern shaping how you have always moved — not how you wish you moved, not how you've been told you should move. <strong>How you actually move.</strong></p>
+        <p>Includes the full DriveType assessment, a deep-dive walkthrough session with Garland, and a written interpretation of your pattern — the kind you keep returning to because it keeps being accurate.</p>
+        <p>This is where decisions that have been stalled for months become clear enough to act on. Not because the circumstances changed. Because you stopped fighting a pattern you had never been allowed to see.</p>
+      </div>
+      <div class="offer-action">
+        <div class="offer-price">$497</div>
+        <p class="offer-price-note">Assessment + 90-min walkthrough<br>+ written interpretation</p>
+        <button class="btn-primary">Begin Here</button>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-meta">
+        <div class="offer-type">Extended Engagement</div>
+        <div class="offer-name">Re*story Coaching</div>
+      </div>
+      <div class="offer-body">
+        <p>For those who want to go deeper than a single assessment. Over a series of sessions, Garland works with you to interpret the patterns in your actual life story — the decisions that held, the roles that didn't fit, the work that kept pulling you back.</p>
+        <p><strong>The goal is not a plan. The goal is interpretive capacity</strong> — the ability to generate your own clarity and direction without needing constant outside input. You leave able to read yourself.</p>
+        <p>This engagement is quiet, precise, and takes as long as it takes. It is not rushed. It is not performance-oriented. It moves at the speed of genuine understanding.</p>
+      </div>
+      <div class="offer-action">
+        <div class="offer-price">Custom</div>
+        <p class="offer-price-note">Scope determined<br>in conversation</p>
+        <button class="btn-ghost">Start a Conversation</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="offer-not-for">
+    <div class="section-label">Clarity of Fit</div>
+    <h2 class="section-title">Who this is <em>for</em> — and who<br>it is not.</h2>
+    <div class="not-for-grid">
+      <div class="not-for-col">
+        <h3>This work is for</h3>
+        <p>Adults in midlife who have accumulated capability without clarity — and are exhausted by approaches that didn't hold.</p>
+        <p>People whose neurology processes differently — late-diagnosed, self-identified, or simply aware that the standard models were never built for how they think.</p>
+        <p>Anyone who has taken inventory after inventory and thought: technically accurate, completely useless.</p>
+        <p>Those ready to stop adjusting themselves to fit systems and start moving from the pattern that was always there.</p>
+      </div>
+      <div class="not-for-col">
+        <h3>This work is not for</h3>
+        <p>People looking for someone to tell them what to do. DriveType surfaces self-trust. It does not replace it.</p>
+        <p>People who want a quick fix or a 30-day outcome. This is precision work, not productivity.</p>
+        <p>People in acute crisis — clinical mental health needs come first. This is a directional instrument, not a therapeutic one.</p>
+        <p>People who have done no prior inner work. Foundation needs to exist before interpretation can land.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ TRANSMISSIONS (BLOG) ============ -->
+<div id="page-blog" class="page">
+
+  <section class="blog-hero">
+    <div class="blog-hero-grid">
+      <div>
+        <div class="section-label">Transmissions</div>
+        <h1 class="section-title">Signal cutting through<br><em>the noise.</em></h1>
+        <p style="font-size:1rem; line-height:1.85; color:var(--ash); margin-top:1.5rem; max-width:440px;">
+          Writing on pattern, meaning, and the work of building a life that actually fits. Across three channels — a newsletter, a novel in progress, and reflections at the intersection of neurodivergence, faith, and what it means to live without a wrong manual.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:0.5rem;">
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; line-height:1.7; color:var(--ash); border-left:2px solid var(--gold); padding-left:1.5rem;">
+          "Writing a novel is an act of love and a way of creating a connection with an audience that goes deeper than methodology."
+        </p>
+        <p style="font-family:'DM Sans',sans-serif; font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-top:1rem; padding-left:1.5rem;">— Garland Dunlap</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="blog-channels">
+    <div class="channel-card">
+      <div class="channel-icon"></div>
+      <div class="channel-label">Newsletter</div>
+      <div class="channel-name">The Signal</div>
+      <p class="channel-desc">On Substack. Weekly dispatches on DriveType, pattern recognition, and what clarity actually looks like in practice. For divergent adults who are tired of advice that dissolves under pressure.</p>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon"></div>
+      <div class="channel-label">Fiction in Progress</div>
+      <div class="channel-name">The Novel</div>
+      <p class="channel-desc">A story being written as an act of love. The intersection of faith, neurodivergence, and what happens when someone finally stops running translation and starts speaking their own language. Chapters shared here.</p>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon"></div>
+      <div class="channel-label">Reflections</div>
+      <div class="channel-name">Frequency &amp; Meaning</div>
+      <p class="channel-desc">The longer, slower work. On what humans have always done to connect more deeply to themselves, their lives, and their people — across traditions, across centuries, across every system that tried to interrupt it.</p>
+    </div>
+  </div>
+
+  <div class="posts-grid">
+    <div class="post-card">
+      <div class="post-meta">
+        <span>The Signal</span>
+        <div class="post-meta-dot"></div>
+        <span>Essay</span>
+      </div>
+      <h3 class="post-title">You don't have a clarity problem. You have an interpretation problem.</h3>
+      <p class="post-excerpt">The system doesn't account for the cost of translation. It just keeps handing you more information and calling your confusion a personal failure.</p>
+    </div>
+    <div class="post-card">
+      <div class="post-meta">
+        <span>The Signal</span>
+        <div class="post-meta-dot"></div>
+        <span>Reflection</span>
+      </div>
+      <h3 class="post-title">What I learned from decoding rooms before I had language for it.</h3>
+      <p class="post-excerpt">Pattern recognition began before I knew to call it that. It was survival first. Then it became the instrument.</p>
+    </div>
+    <div class="post-card">
+      <div class="post-meta">
+        <span>Frequency &amp; Meaning</span>
+        <div class="post-meta-dot"></div>
+        <span>Theology</span>
+      </div>
+      <h3 class="post-title">On being fearfully and wonderfully made — and what it costs when no one can read you.</h3>
+      <p class="post-excerpt">The ancient text says you were known before you were formed. The system disagreed. This is about what happens when you choose to believe the older source.</p>
+    </div>
+    <div class="post-card">
+      <div class="post-meta">
+        <span>The Novel</span>
+        <div class="post-meta-dot"></div>
+        <span>Excerpt</span>
+      </div>
+      <h3 class="post-title">Chapter One: The Static.</h3>
+      <p class="post-excerpt">He learned early how to decode rooms. Not because anyone taught him. Because he had to.</p>
+    </div>
+    <div class="post-card">
+      <div class="post-meta">
+        <span>The Signal</span>
+        <div class="post-meta-dot"></div>
+        <span>DriveType</span>
+      </div>
+      <h3 class="post-title">Why Drive doesn't drift — and why that matters for every decision you've been avoiding.</h3>
+      <p class="post-excerpt">Interests change. Values bend under pressure. Plans dissolve when life changes. But there is a pattern underneath all of that which has been consistent since before you had language for it.</p>
+    </div>
+    <div class="post-card">
+      <div class="post-meta">
+        <span>Frequency &amp; Meaning</span>
+        <div class="post-meta-dot"></div>
+        <span>Reflection</span>
+      </div>
+      <h3 class="post-title">Remembrance as technology: what covenant traditions understood about finding yourself.</h3>
+      <p class="post-excerpt">The act of returning to what was always true is older than any framework. These are notes on the traditions that got there first.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Garland Dunlap</div>
+    <p class="footer-tagline">The signal was always there. You just needed the right instrument to hear it. DriveType assessment and coaching for divergent adults who have outgrown standard advising.</p>
+  </div>
+  <div>
+    <div class="footer-col-title">Navigate</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About Garland</a></li>
+      <li><a onclick="showPage('proof')">Field Notes</a></li>
+      <li><a onclick="showPage('offers')">Work Together</a></li>
+      <li><a onclick="showPage('blog')">Transmissions</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Find the Signal</div>
+    <ul class="footer-links">
+      <li><a>Substack Newsletter</a></li>
+      <li><a>LinkedIn</a></li>
+      <li><a>@FaithAmuses</a></li>
+      <li><a>garlanddunlap.com</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 Garland Dunlap. All rights reserved.</span>
+  <span class="footer-signal">The signal was always there.</span>
+</div>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
